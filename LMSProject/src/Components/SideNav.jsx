@@ -6,7 +6,7 @@ import { useDispatch } from "react-redux";
 import { auth, db } from "../config/firebase";
 import { doc, getDoc } from "firebase/firestore";
 import { onAuthStateChanged } from "firebase/auth";
-import logo from '../../src/assets/lmslogo.png'
+import logo from '../../src/assets/LMSIcon.jpg'
 const SidebarItem = ({ title, icon, submenu }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
