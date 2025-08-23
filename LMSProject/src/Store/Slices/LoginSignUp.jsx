@@ -211,6 +211,9 @@ export const loginUser = createAsyncThunk(
     try {
       const res = await signInWithEmailAndPassword(auth, email, password);
       const userObj = { uid: res.user.uid, email: res.user.email };
+      localStorage.setItem("userId", res.user.uid);
+      localStorage.setItem("users", JSON.stringify(userObj));
+      window.location.reload();
       return userObj;
     } catch (err) {
       return rejectWithValue(err.message);
@@ -233,7 +236,9 @@ export const googleAuth = createAsyncThunk(
       };
 
       await setDoc(doc(db, "users", user.uid), userObj, { merge: true });
-
+      localStorage.setItem("userId",user.uid);
+      localStorage.setItem("users", JSON.stringify(userObj));
+      // navigate("/", { replace: true });
       return userObj;
     } catch (error) {
       console.error("Google Auth Error:", error);
@@ -245,6 +250,8 @@ export const googleAuth = createAsyncThunk(
 // ---------------- Logout ----------------
 export const logoutUser = createAsyncThunk("auth/logoutUser", async () => {
   await signOut(auth);
+  localStorage.removeItem("users");
+  localStorage.removeItem("userId");
   return true;
 });
 

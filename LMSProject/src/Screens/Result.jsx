@@ -100,7 +100,7 @@ const ResultDashboard = ({ studentIds }) => {
                                                 >
                                                     <td className="px-4 py-2 text-gray-200">{student.id}</td>
                                                     <td className="px-4 py-2 text-gray-200">{student.name + student.lastName}</td>
-                                                    <td className="px-4 py-2 text-gray-200">{student.stndard + " - " + student.section}</td>
+                                                    <td className="px-4 py-2 text-gray-200">{student.standard + " - " + student.section}</td>
                                                     <td className="px-4 py-2 text-gray-200">{student.email}</td>
                                                     <td className="px-4 py-2 text-gray-200">{student.totalmarks}</td>
                                                     <td className="px-4 py-2 text-gray-200">{student.obtainmarks}</td>

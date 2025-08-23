@@ -118,6 +118,9 @@ const Signup = () => {
             .then((user) => {
                 console.log("Google User:", user);
                 console.log("doneeeeee");
+                const localstg = localStorage.getItem("userId")
+                user && localstg ? navigate("/") :
+                console.log("id cant get");
             })
             .catch((err) => {
                 console.error("Login Failed:", err);

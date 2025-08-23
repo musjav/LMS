@@ -48,21 +48,28 @@ const Login = () => {
     const dispatch = useDispatch();
     // const navigate=useNavigate()
 
-    const { isLoading, isError, errorMessage } = useSelector(
+    const { isLoading, isError, errorMessage, isSuccess } = useSelector(
         (state) => state.auth
     );
     const handleLogin = (e) => {
         e.preventDefault();
         dispatch(loginUser({ email, password }));
+        navigate("/", { replace: true });
+   
     };
 
-
+    const navigate = useNavigate()
     const handleGoogleLogin = () => {
         dispatch(googleAuth())
             .unwrap()
             .then((user) => {
                 console.log("Google User:", user);
+                console.log(user.uid);
                 console.log("doneeeeee");
+               const localstg = localStorage.getItem("userId")
+                user && localstg ? navigate("/") :
+                console.log("id cant get");
+
             })
             .catch((err) => {
                 console.error("Login Failed:", err);
@@ -133,9 +140,9 @@ const Login = () => {
                     {isError && (<>
                         <p className="mt-3 text-red-400 text-sm text-center">Invalid Email or Password!  </p>
                         <p className="mt-3 text-red-400 text-sm text-center">May be account didnt exist.So, <br /> create an account  </p>
-                        </>
+                    </>
                     )}
-<h1 className="mt-3 text-green-400 text-md text-center">OR</h1>
+                    <h1 className="mt-3 text-green-400 text-md text-center">OR</h1>
                     <button
                         onClick={handleGoogleLogin}
                         className="mt-4 w-full text-white bg-red-500/80 hover:bg-red-600/90 font-medium rounded-lg text-sm px-5 py-2.5 text-center shadow-md backdrop-blur-sm transition"
